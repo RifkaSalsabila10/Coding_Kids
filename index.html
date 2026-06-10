@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Kids – Desa Celagen</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Floating decorations -->
+<div class="deco">⭐</div>
+<div class="deco">🎈</div>
+<div class="deco">🌈</div>
+<div class="deco">✏️</div>
+<div class="deco">🎮</div>
+<div class="deco">🚀</div>
+<div class="deco">🎨</div>
+<div class="deco">🧩</div>
+<div class="deco">💡</div>
+<div class="deco">🎯</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <h1>🧒 Coding <span>Kids</span> 🧒</h1>
+    <p>Belajar logika & coding sambil bermain — tanpa perlu komputer!</p>
+    <div class="header-badges">
+      <span class="badge">🏝️ Desa Celagen</span>
+      <span class="badge">🧠 Unplugged Coding</span>
+      <span class="badge">🎮 6 Permainan Seru</span>
+    </div>
+  </div>
+  <div class="clouds">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none" fill="var(--light)">
+      <path d="M0,60 L0,30 Q100,0 200,30 Q300,60 400,30 Q500,0 600,30 Q700,60 800,30 Q900,0 1000,30 Q1100,60 1200,30 L1200,60 Z"/>
+    </svg>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showPanel('home')">
+      <span class="nav-icon">🏠</span>Beranda
+    </button>
+    <button class="nav-btn" onclick="showPanel('p1')">
+      <span class="nav-icon">😊</span>Ekspresi
+    </button>
+    <button class="nav-btn" onclick="showPanel('p2')">
+      <span class="nav-icon">🔢</span>Warnai Angka
+    </button>
+    <button class="nav-btn" onclick="showPanel('p3')">
+      <span class="nav-icon">🐾</span>Hewan & Makanan
+    </button>
+    <button class="nav-btn" onclick="showPanel('p4')">
+      <span class="nav-icon">🔵</span>Lingkaran Warna
+    </button>
+    <button class="nav-btn" onclick="showPanel('p5')">
+      <span class="nav-icon">➡️</span>Arah Panah
+    </button>
+    <button class="nav-btn" onclick="showPanel('p6')">
+      <span class="nav-icon">🗺️</span>Koordinat
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="panel active">
+  <div class="sec-header">
+    <div class="sec-badge" style="background:#fef3c7;color:#92400e">✨ Selamat Datang!</div>
+    <div class="sec-title" style="color:var(--navy)">Pilih Permainan Kamu!</div>
+    <p class="sec-desc">Ada 6 puzzle seru yang menunggu kamu. Pilih salah satu dan mulai belajar!</p>
+  </div>
+  <div class="hero-cards">
+    <div class="hero-card" style="border-color:var(--pink)" onclick="showPanel('p1')">
+      <span class="hc-icon">😊</span>
+      <div class="hc-title" style="color:var(--pink)">Cocokkan Ekspresi</div>
+      <span class="hc-level" style="background:#fff0f6;color:var(--pink)">⭐ Pemula</span>
+    </div>
+    <div class="hero-card" style="border-color:var(--yellow)" onclick="showPanel('p2')">
+      <span class="hc-icon">🎨</span>
+      <div class="hc-title" style="color:#d97706">Warnai Angka</div>
+      <span class="hc-level" style="background:#fef3c7;color:#d97706">⭐ Pemula</span>
+    </div>
+    <div class="hero-card" style="border-color:var(--orange)" onclick="showPanel('p3')">
+      <span class="hc-icon">🐾</span>
+      <div class="hc-title" style="color:var(--orange)">Hewan & Makanan</div>
+      <span class="hc-level" style="background:#fff4ee;color:var(--orange)">⭐⭐ Menengah</span>
+    </div>
+    <div class="hero-card" style="border-color:var(--blue)" onclick="showPanel('p4')">
+      <span class="hc-icon">🔵</span>
+      <div class="hc-title" style="color:var(--blue)">Lingkaran Warna</div>
+      <span class="hc-level" style="background:#e8faf8;color:var(--blue)">⭐⭐ Menengah</span>
+    </div>
+    <div class="hero-card" style="border-color:var(--purple)" onclick="showPanel('p5')">
+      <span class="hc-icon">➡️</span>
+      <div class="hc-title" style="color:var(--purple)">Arah Panah</div>
+      <span class="hc-level" style="background:#f5f0ff;color:var(--purple)">⭐⭐⭐ Jago</span>
+    </div>
+    <div class="hero-card" style="border-color:var(--green)" onclick="showPanel('p6')">
+      <span class="hc-icon">🗺️</span>
+      <div class="hc-title" style="color:var(--green)">Koordinat Grid</div>
+      <span class="hc-level" style="background:#ecfdf5;color:var(--green)">⭐⭐⭐ Jago</span>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;background:linear-gradient(135deg,#b8fb99,#f2b141);border-radius:20px;padding:22px;color:#fff;text-align:center">
+    <div style="font-size:2rem;margin-bottom:8px">🏆</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:6px">Total Bintang Kamu</div>
+    <div style="font-size:2.5rem;font-family:'Fredoka One',cursive" id="total-stars-display">0 ⭐</div>
+    <div style="font-size:.88rem;opacity:.85;margin-top:6px;font-weight:600">Selesaikan semua permainan untuk jadi Coding Master!</div>
+  </div>
+</div>
+
+<!-- ===== P1: COCOKKAN EKSPRESI ===== -->
+<div id="p1" class="panel">
+  <div class="sec-header">
+    <div class="sec-badge" style="background:#fff0f6;color:var(--pink)">😊 Puzzle 1</div>
+    <div class="sec-title" style="color:var(--pink)">Cocokkan Ekspresi Wajah!</div>
+    <p class="sec-desc">Pasangkan wajah di kiri dengan wajah yang sama di kanan. Klik kiri dulu, lalu klik kanan.</p>
+  </div>
+  <div class="card" style="border-color:var(--pink)">
+    <div class="score-row">
+      <span class="score-label">Pasangan cocok:</span>
+      <span class="score-val" id="p1-score" style="color:var(--pink)">0 / 5 ⭐</span>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="p1-prog" style="width:0%;background:linear-gradient(90deg,var(--pink),#f472b6)"></div></div>
+    <div class="match-grid">
+      <div>
+        <div class="match-col-title">Kiri</div>
+        <div class="match-col" id="p1-left"></div>
+      </div>
+      <div>
+        <div class="match-col-title">Kanan</div>
+        <div class="match-col" id="p1-right"></div>
+      </div>
+    </div>
+    <div class="feedback" id="p1-fb"></div>
+    <button class="btn btn-pink" id="p1-next" disabled onclick="finishPuzzle('p1',5)">Selesai! 🎉</button>
+  </div>
+</div>
+
+<!-- ===== P2: WARNAI ANGKA ===== -->
+<div id="p2" class="panel">
+  <div class="sec-header">
+    <div class="sec-badge" style="background:#fef3c7;color:#d97706">🎨 Puzzle 2</div>
+    <div class="sec-title" style="color:#d97706">Warnai Angka Sesuai Warnanya!</div>
+    <p class="sec-desc">Pilih warna dulu, lalu klik angka yang sesuai. 1=Merah, 2=Kuning, 3=Hijau, 4=Biru, 5=Coklat</p>
+  </div>
+  <div class="card" style="border-color:var(--yellow)">
+    <div class="score-row">
+      <span class="score-label">Kotak diwarnai:</span>
+      <span class="score-val" id="p2-score" style="color:#d97706">0 ⭐</span>
+    </div>
+    <div class="cbn-legend">
+      <div class="cbn-chip" style="background:#ffe5e5"><div class="cbn-dot" style="background:#E24B4A"></div><span style="color:#c0392b">1 = Merah</span></div>
+      <div class="cbn-chip" style="background:#fef9c3"><div class="cbn-dot" style="background:#FAC775"></div><span style="color:#a16207">2 = Kuning</span></div>
+      <div class="cbn-chip" style="background:#dcfce7"><div class="cbn-dot" style="background:#639922"></div><span style="color:#166534">3 = Hijau</span></div>
+      <div class="cbn-chip" style="background:#dbeafe"><div class="cbn-dot" style="background:#378ADD"></div><span style="color:#1e40af">4 = Biru</span></div>
+      <div class="cbn-chip" style="background:#fef3e2"><div class="cbn-dot" style="background:#8B5E3C"></div><span style="color:#7c3f00">5 = Coklat</span></div>
+    </div>
+    <div class="palette-row" id="p2-palette"></div>
+    <div class="num-grid" id="p2-grid"></div>
+    <div class="feedback" id="p2-fb"></div>
+    <button class="btn btn-orange" onclick="checkColors()">Cek Warnaku! ✅</button>
+  </div>
+</div>
+
+<!-- ===== P3: HEWAN & MAKANAN ===== -->
+<div id="p3" class="panel">
+  <div class="sec-header">
+    <div class="sec-badge" style="background:#fff4ee;color:var(--orange)">🐾 Puzzle 3</div>
+    <div class="sec-title" style="color:var(--orange)">Bantu Hewan Menemukan Makanannya!</div>
+    <p class="sec-desc">Klik makanan yang tepat untuk setiap hewan. Hati-hati, jangan salah pilih!</p>
+  </div>
+  <div class="card" style="border-color:var(--orange)">
+    <div class="score-row">
+      <span class="score-label">Hewan kenyang:</span>
+      <span class="score-val" id="p3-score" style="color:var(--orange)">0 / 6 ⭐</span>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="p3-prog" style="width:0%;background:linear-gradient(90deg,var(--orange),#f97316)"></div></div>
+    <div class="animal-grid" id="p3-grid"></div>
+    <div class="feedback" id="p3-fb"></div>
+    <button class="btn btn-orange" id="p3-next" disabled onclick="finishPuzzle('p3',6)">Hewan Kenyang Semua! 🎉</button>
+  </div>
+</div>
+
+<!-- ===== P4: LINGKARAN WARNA ===== -->
+<div id="p4" class="panel">
+  <div class="sec-header">
+    <div class="sec-badge" style="background:#e8faf8;color:var(--blue)">🔵 Puzzle 4</div>
+    <div class="sec-title" style="color:var(--blue)">Hubungkan Lingkaran Warna Sama!</div>
+    <p class="sec-desc">Pilih warna dari palet, lalu klik dua lingkaran dengan warna yang sama untuk menghubungkannya!</p>
+  </div>
+  <div class="card" style="border-color:var(--blue)">
+    <div class="score-row">
+      <span class="score-label">Pasangan terhubung:</span>
+      <span class="score-val" id="p4-score" style="color:var(--blue)">0 / 8 ⭐</span>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="p4-prog" style="width:0%;background:linear-gradient(90deg,var(--blue),#0ea5e9)"></div></div>
+    <div style="position:relative;width:100%;max-width:320px;margin:0 auto">
+      <canvas id="p4-canvas" width="320" height="320" style="border-radius:16px;background:#f0f9ff;display:block"></canvas>
+    </div>
+    <div style="text-align:center;margin-top:8px;font-size:.85rem;color:#888;font-weight:700" id="p4-hint">Klik dua lingkaran warna yang sama!</div>
+    <div class="feedback" id="p4-fb"></div>
+    <button class="btn btn-blue" id="p4-next" disabled onclick="finishPuzzle('p4',8)">Semua Terhubung! 🎉</button>
+  </div>
+</div>
+
+<!-- ===== P5: ARAH PANAH ===== -->
+<div id="p5" class="panel">
+  <div class="sec-header">
+    <div class="sec-badge" style="background:#f5f0ff;color:var(--purple)">➡️ Puzzle 5</div>
+    <div class="sec-title" style="color:var(--purple)">Gambar Panah Sesuai Kode Warna!</div>
+    <p class="sec-desc">Lihat pola warna di kiri, lalu gambar panah yang sesuai di kotak sebelah kanan.</p>
+  </div>
+  <div class="card" style="border-color:var(--purple)">
+    <div class="score-row">
+      <span class="score-label">Baris benar:</span>
+      <span class="score-val" id="p5-score" style="color:var(--purple)">0 / 4 ⭐</span>
+    </div>
+    <div class="arr-legend">
+      <div class="arr-chip"><div class="arr-color" style="background:#378ADD"></div>↑ Atas</div>
+      <div class="arr-chip"><div class="arr-color" style="background:#E24B4A"></div>↓ Bawah</div>
+      <div class="arr-chip"><div class="arr-color" style="background:#639922"></div>← Kiri</div>
+      <div class="arr-chip"><div class="arr-color" style="background:#FAC775"></div>→ Kanan</div>
+      <div class="arr-chip"><div class="arr-color" style="background:#888"></div>✗ Tidak Ada</div>
+    </div>
+    <div class="arr-grid-wrap" id="p5-grid"></div>
+    <div class="feedback" id="p5-fb"></div>
+    <button class="btn btn-purple" onclick="checkArrows()">Cek Panah! ✅</button>
+  </div>
+</div>
+
+<!-- ===== P6: KOORDINAT GRID ===== -->
+<div id="p6" class="panel">
+  <div class="sec-header">
+    <div class="sec-badge" style="background:#ecfdf5;color:var(--green)">🗺️ Puzzle 6</div>
+    <div class="sec-title" style="color:var(--green)">Temukan Koordinat Gambar!</div>
+    <p class="sec-desc">Perhatikan posisi gambar di grid. Tulis koordinat (Kolom, Baris) dari setiap gambar.</p>
+  </div>
+  <div class="card" style="border-color:var(--green)">
+    <div class="score-row">
+      <span class="score-label">Jawaban benar:</span>
+      <span class="score-val" id="p6-score" style="color:var(--green)">0 / 6 ⭐</span>
+    </div>
+    <div class="coord-wrap">
+      <table class="coord-table" id="p6-table"></table>
+    </div>
+    <div class="coord-answers" id="p6-answers" style="margin-top:14px"></div>
+    <div class="feedback" id="p6-fb"></div>
+    <button class="btn btn-green" onclick="checkCoords()">Cek Koordinat! ✅</button>
+  </div>
+</div>
+<footer style="text-align: center; padding: 20px; font-family: sans-serif; color: #430808;">
+  <p>&copy; 2026 <strong>Rifka Salsabila</strong> | Calon Relawan Volunteering Negeri Timah #1</p>
+</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
